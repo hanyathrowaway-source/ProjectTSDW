@@ -89,9 +89,7 @@ Individual contributions are also visible in the commit history.
 
 ## Kaggle notebook
 
-Link: _fill in after publishing_ (the notebook is `notebooks/05_kaggle_publication.ipynb`; add `spotify_songs.csv` as a Kaggle input and replace the GitHub link at its top).
-
-GitHub repository: _fill in_
+Link: https://www.kaggle.com/code/juzgeorge/project-teknik-sampling-data-wrangling
 
 ## Use of AI tools
 
