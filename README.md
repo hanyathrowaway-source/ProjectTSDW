@@ -1,6 +1,6 @@
 # Data Wrangling Final Project: Spotify Songs
 
-Final project for **Teknik Sampling dan Data Wrangling**, Bachelor of Data Science, Institut Teknologi Sepuluh Nopember (ITS).
+Final project for **Teknik Sampling dan Data Wrangling**
 Dataset: **Spotify Genre Data** (`spotify_songs.csv`).
 
 > **Status: final version.** All tasks (A-F) are complete: understanding, quality assessment, cleaning, transformation, integration, validation, exploratory analysis, final report and Kaggle notebook. Items still to fill in by the group are marked _fill in_ (names, contributions, repository and Kaggle links).
@@ -89,7 +89,7 @@ Individual contributions are also visible in the commit history.
 
 ## Kaggle notebook
 
-Link: https://www.kaggle.com/code/juzgeorge/project-teknik-sampling-data-wrangling
+Link: https://www.kaggle.com/code/juzgeorge/kaggle-publication-teknik-sampling-data-wrangling
 
 ## Use of AI tools
 
