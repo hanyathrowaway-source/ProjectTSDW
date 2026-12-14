@@ -1,8 +1,8 @@
 # Laporan Akhir: Proyek Data Wrangling Spotify Songs
 
-**Mata Kuliah:** Teknik Sampling dan Data Wrangling, S1 Sains Data, ITS
+**Mata Kuliah:** Teknik Sampling dan Data Wrangling
 **Dataset:** Spotify Genre Data (`spotify_songs.csv`)
-**Kelompok:** George Eldzen Edison (5052241024) dan *Anggota 2 (Nama, NRP)*
+**Kelompok:** George Eldzen Edison (5052241024) dan Mochammad Haikal Syahridzo Prayogo (5052251034)
 
 ## 1. Ringkasan
 
