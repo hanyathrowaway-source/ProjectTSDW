@@ -1,100 +1,102 @@
-# Data Wrangling Final Project: Spotify Songs
+# Proyek Akhir Data Wrangling: Spotify Songs
 
-Final project for **Teknik Sampling dan Data Wrangling**
+Proyek akhir untuk mata kuliah **Teknik Sampling dan Data Wrangling**, S1 Sains Data, Institut Teknologi Sepuluh Nopember (ITS).
 Dataset: **Spotify Genre Data** (`spotify_songs.csv`).
 
-> **Status: final version.** All tasks (A-F) are complete: understanding, quality assessment, cleaning, transformation, integration, validation, exploratory analysis, final report and Kaggle notebook. Items still to fill in by the group are marked _fill in_ (names, contributions, repository and Kaggle links).
+> **Status: versi final.** Seluruh tugas (A-F) telah selesai: pemahaman data, penilaian kualitas, pembersihan, transformasi, integrasi, validasi, analisis eksploratif, laporan akhir, dan notebook Kaggle. Bagian yang masih perlu diisi oleh kelompok ditandai *isi* (nama, kontribusi, serta tautan Kaggle).
 
-## Objectives
+## Tujuan
 
-1. Describe the structure of the Spotify songs file and document it (data dictionary).
-2. Find and quantify data quality problems and separate real errors from valid but unusual values.
-3. Build a reproducible cleaning and transformation pipeline and compare alternative preprocessing choices.
-4. Validate the result automatically and prepare analysis-ready tables.
+1. Mendeskripsikan struktur file lagu Spotify dan mendokumentasikannya (kamus data).
+2. Menemukan dan mengukur masalah kualitas data serta memisahkan kesalahan nyata dari nilai yang valid namun tidak biasa.
+3. Membangun *pipeline* pembersihan dan transformasi yang *reproducible* serta membandingkan alternatif pilihan prapemrosesan.
+4. Memvalidasi hasil secara otomatis dan menyiapkan tabel yang siap dianalisis.
 
-Analytical questions (answered in `notebooks/04_validation_eda.ipynb`): (1) how audio profiles differ between genres, (2) which audio features relate to popularity, (3) how loudness, duration and tempo changed across release decades.
+Pertanyaan analitis (dijawab di `notebooks/04_validation_eda.ipynb`): (1) bagaimana perbedaan profil audio antar-genre, (2) fitur audio mana yang berhubungan dengan popularitas, (3) bagaimana perubahan *loudness*, durasi, dan tempo di setiap dekade rilis.
 
 ## Dataset
 
-| Item | Value |
+| Item | Nilai |
 |---|---|
-| Source | TidyTuesday 2020-01-21, collected from the Spotify API with the `spotifyr` R package. Provided through the course dataset repository. |
-| File | `data/raw/spotify_songs.csv` (kept unchanged) |
-| Size | 32,833 rows x 23 columns, 1 file |
-| Unit of observation | one track in one playlist (28,356 unique tracks, 471 playlists, 22,545 albums) |
-| Genres | 6 playlist genres, 24 subgenres, releases from 1957 to 2020 |
+| Sumber | TidyTuesday 2020-01-21, dikumpulkan dari Spotify API menggunakan paket R `spotifyr`. Disediakan melalui repositori dataset mata kuliah. |
+| File | `data/raw/spotify_songs.csv` (dipertahankan tanpa perubahan) |
+| Ukuran | 32.833 baris x 23 kolom, 1 file |
+| Unit observasi | Satu lagu pada satu playlist (28.356 lagu unik, 471 playlist, 22.545 album) |
+| Genre | 6 genre playlist, 24 subgenre, tanggal rilis dari 1957 hingga 2020 |
 
-## Methodology
+## Metodologi
 
-| Step | What was done | Where |
+| Tahap | Yang Dilakukan | Lokasi |
 |---|---|---|
-| Understanding | profiling, identifiers, data dictionary, three questions, workflow diagram | `notebooks/01_data_understanding.ipynb` |
-| Quality assessment | 7 categories checked, 17 items in the issue log, quality indicators | `notebooks/02_quality_assessment.ipynb`, `reports/quality_issue_log.csv` |
-| Cleaning | whitespace, 6 unusable rows dropped, artist spelling, date parsing, label-conflict flags | `src/cleaning.py` |
-| Missing data | controlled experiment: mean, genre median, regression, KNN on hidden `loudness` | notebook 03, `reports/missing_data_comparison.csv` |
-| Transformation | date features, derived variables, z-scores, track-level genre, aggregation | `src/transformation.py` |
-| Integration | `tracks` and `track_playlist` tables merged back and checked | `src/transformation.py` |
-| Sensitivity | three ways of handling repeated tracks compared on genre popularity | `reports/sensitivity_genre_popularity.csv` |
-| Validation | 8 PASS/FAIL checks, before/after quality indicators | `src/validation.py`, `reports/validation_results.csv`, `reports/quality_comparison.csv` |
-| EDA | 5 figures, 3 summary tables, 3 findings, sensitivity of results to preprocessing | `notebooks/04_validation_eda.ipynb`, `src/eda.py`, `reports/eda_*.csv` |
-| Publication | self-contained Kaggle notebook and final report | `notebooks/05_kaggle_publication.ipynb`, `reports/final_report.md` |
+| Pemahaman data | *profiling*, pengidentifikasi, kamus data, tiga pertanyaan, diagram alur kerja | `notebooks/01_data_understanding.ipynb` |
+| Penilaian kualitas | 7 kategori diperiksa, 17 item di *issue log*, indikator kualitas | `notebooks/02_quality_assessment.ipynb`, `reports/quality_issue_log.csv` |
+| Pembersihan | spasi, 6 baris tidak layak dihapus, ejaan artis, penguraian tanggal, penanda konflik label | `src/cleaning.py` |
+| Data hilang | eksperimen terkontrol: *mean*, median genre, regresi, KNN pada `loudness` yang disembunyikan | notebook 03, `reports/missing_data_comparison.csv` |
+| Transformasi | fitur tanggal, variabel turunan, *z-score*, genre tingkat lagu, agregasi | `src/transformation.py` |
+| Integrasi | tabel `tracks` dan `track_playlist` digabungkan kembali dan diperiksa | `src/transformation.py` |
+| Sensitivitas | tiga cara menangani lagu berulang dibandingkan pada popularitas genre | `reports/sensitivity_genre_popularity.csv` |
+| Validasi | 8 pemeriksaan PASS/FAIL, indikator kualitas sebelum/sesudah | `src/validation.py`, `reports/validation_results.csv`, `reports/quality_comparison.csv` |
+| EDA | 5 grafik, 3 tabel ringkasan, 3 temuan, sensitivitas hasil terhadap prapemrosesan | `notebooks/04_validation_eda.ipynb`, `src/eda.py`, `reports/eda_*.csv` |
+| Publikasi | notebook Kaggle mandiri (*self-contained*) dan laporan akhir | `notebooks/05_kaggle_publication.ipynb`, `reports/final_report.md` |
 
-## Key findings
+## Temuan Utama
 
-- The file is a playlist-entry table, not a track table: 13.6% of rows repeat a `track_id`, and the genre belongs to the playlist, so about 6% of tracks sit under more than one genre.
-- Real errors are few: 5 rows with no title or artist, 1 row with placeholder audio values, 7 artist names with spelling variants, doubled spaces in 1,257 playlist names, and a text-typed date column with three formats.
-- Loudness imputation test: regression had the lowest error (RMSE about 2.07 dB) versus about 3.0 dB for mean or genre-median filling.
-- Counting playlist rows instead of unique tracks raises mean popularity per genre by roughly 2-4 points (popular tracks sit on more playlists), but the genre ranking does not change.
-- After cleaning, all 8 validation checks return PASS.
-- **Genres** have recognisable but overlapping audio profiles: danceability and speechiness differ most (eta-squared about 0.2), tempo hardly at all, and at least 79% of every feature's variance is within genres.
-- **Popularity** is only weakly related to audio features (all Spearman correlations within +/-0.17; instrumentalness -0.17, acousticness +0.12, duration -0.12, energy -0.11). Signs and ranking are stable under five preprocessing variants; sizes move by up to 0.04.
-- **Time:** median loudness rose by about 3.4 dB from the 1960s-80s to the 2010s and median duration fell from 4.4 to 3.5 minutes between the 1990s and the 2010s; tempo shows no trend.
+- File ini adalah tabel entri playlist, bukan tabel lagu: 13,6% baris mengulang `track_id`, dan genre melekat pada playlist sehingga sekitar 6% lagu berada di lebih dari satu genre.
+- Kesalahan nyata sedikit: 5 baris tanpa judul atau artis, 1 baris dengan nilai audio *placeholder* serba nol, 7 nama artis dengan variasi ejaan, spasi ganda pada 1.257 nama playlist, dan kolom tanggal bertipe teks dengan tiga format.
+- Uji imputasi *loudness*: regresi menghasilkan galat terendah (RMSE sekitar 2,07 dB) dibandingkan sekitar 3,0 dB untuk pengisian *mean* atau median genre.
+- Menghitung baris playlist alih-alih lagu unik menaikkan rata-rata popularitas per genre sekitar 2-4 poin (lagu populer muncul di lebih banyak playlist), tetapi peringkat genre tidak berubah.
+- Setelah pembersihan, seluruh 8 pemeriksaan validasi menghasilkan status PASS.
+- **Genre** memiliki profil audio yang dapat dikenali namun saling tumpang tindih: *danceability* dan *speechiness* paling berbeda (*eta-squared* sekitar 0,2), *tempo* hampir tidak berbeda, dan setidaknya 79% varians setiap fitur berada di dalam genre.
+- **Popularitas** hanya berhubungan lemah dengan fitur audio (seluruh korelasi Spearman berada di rentang +/-0,17; *instrumentalness* -0,17, *acousticness* +0,12, durasi -0,12, *energy* -0,11). Tanda dan peringkat stabil di bawah lima varian prapemrosesan; besarannya bergeser hingga 0,04.
+- **Waktu:** median *loudness* naik sekitar 3,4 dB dari 1960-an-80-an ke 2010-an dan median durasi turun dari 4,4 menjadi 3,5 menit antara 1990-an dan 2010-an; tempo tidak menunjukkan tren.
 
-## Repository structure
+## Struktur Repositori
 
 ```text
-data/raw/          original csv (unchanged)
-data/interim/      row-level cleaned file
+data/raw/          csv asli (tidak diubah)
+data/interim/      file hasil pembersihan tingkat baris
 data/processed/    tracks.csv, track_playlist.csv, spotify_processed.csv
-notebooks/         01 understanding, 02 quality assessment, 03 cleaning and transformation,
-                   04 validation and EDA, 05 Kaggle publication (self-contained)
+notebooks/         01 pemahaman data, 02 penilaian kualitas, 03 pembersihan & transformasi,
+                   04 validasi & EDA, 05 publikasi Kaggle (mandiri)
 src/               cleaning.py, transformation.py, validation.py, quality.py, eda.py, pipeline.py
 reports/           data_dictionary, quality_issue_log, quality_comparison, validation_results,
-                   final_report.md, presentation_slides.pdf, eda_*.csv and other tables
-figures/           figures used in the notebooks and slides
+                   final_report.md, presentation_slides.pdf, eda_*.csv dan tabel lainnya
+figures/           grafik yang digunakan di notebook dan slide
 ```
 
-## Reproducibility
+## Reproduksibilitas
 
-Tested with Python 3.12, pandas 3.0, scikit-learn 1.9. From the repository root:
+Diuji pada Python 3.12, pandas 3.0, scikit-learn 1.9. Dari direktori utama repositori:
 
 ```bash
 pip install -r requirements.txt
-python -m src.pipeline          # raw csv -> processed tables + reports (all relative paths)
-jupyter notebook notebooks/     # run notebooks 01-04 in order (05 is the Kaggle version)
-# or run all notebooks headless:
+python -m src.pipeline          # csv mentah -> tabel olahan + laporan (semua relative path)
+jupyter notebook notebooks/     # jalankan notebook 01-04 berurutan (05 versi Kaggle)
+# atau jalankan seluruh notebook secara headless:
 jupyter nbconvert --to notebook --execute --inplace notebooks/0[1-5]*.ipynb
 ```
 
-The pipeline reads only `data/raw/spotify_songs.csv` and rewrites everything in `data/interim/`, `data/processed/` and `reports/`.
+*Pipeline* hanya membaca `data/raw/spotify_songs.csv` dan menulis ulang seluruh keluaran di `data/interim/`, `data/processed/`, dan `reports/`.
 
-## Member contributions
+## Kontribusi Anggota
 
-| Member | Student ID | Contribution |
+| Anggota | NRP | Kontribusi |
 |---|---|---|
-| George Eldzen Edison | 5052241024 | _fill in_ |
-| _Member 2 name_ | _NRP_ | _fill in_ |
+| George Eldzen Edison | 5052241024 | *isi* |
+| *Nama Anggota 2* | *NRP* | *isi* |
 
-Individual contributions are also visible in the commit history.
+Kontribusi masing-masing anggota juga terlihat pada riwayat *commit* GitHub.
 
-## Kaggle notebook
+## Notebook Kaggle
 
-Link: https://www.kaggle.com/code/juzgeorge/kaggle-publication-teknik-sampling-data-wrangling
+Tautan: *isi setelah publikasi* (notebook berada di `notebooks/05_kaggle_publication.ipynb`; tambahkan `spotify_songs.csv` sebagai input Kaggle).
 
-## Use of AI tools
+Repositori GitHub: https://github.com/hanyathrowaway-source/ProjectTSDW
 
-An AI assistant (Claude) was used to help draft parts of the code, notebooks and documentation. The group is responsible for reviewing, running and verifying everything submitted.
+## Penggunaan Alat AI
 
-## Data source and licence
+Asisten AI (Claude) digunakan untuk membantu menyusun sebagian kode, notebook, dan dokumentasi. Kelompok bertanggung jawab penuh untuk meninjau, menjalankan, dan memverifikasi seluruh materi yang dikumpulkan.
 
-Data from the TidyTuesday repository (rfordatascience/tidytuesday, 2020-01-21), originally gathered with the `spotifyr` package by Charlie Thompson, Josiah Parry, Donal Phipps and Tom Wolff. Please check the original repository for terms of use.
+## Sumber Data dan Lisensi
+
+Data berasal dari repositori TidyTuesday (rfordatascience/tidytuesday, 2020-01-21), yang awalnya dikumpulkan menggunakan paket `spotifyr` oleh Charlie Thompson, Josiah Parry, Donal Phipps, dan Tom Wolff. Silakan periksa repositori asli untuk ketentuan penggunaan.
