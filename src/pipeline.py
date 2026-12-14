@@ -6,6 +6,7 @@ Usage (from the repository root):
 from pathlib import Path
 
 from .cleaning import clean_rows, load_raw
+from .eda import write_eda_tables
 from .quality import build_issue_log
 from .transformation import (build_bridge, build_tracks, genre_summary,
                              integrate, popularity_sensitivity)
@@ -32,6 +33,9 @@ def main():
     merged.to_csv(ROOT / "data" / "processed" / "spotify_processed.csv", index=False)
     genre_summary(tracks).to_csv(ROOT / "reports" / "genre_summary.csv", index=False)
     popularity_sensitivity(merged, tracks).to_csv(ROOT / "reports" / "sensitivity_genre_popularity.csv", index=False)
+
+    # EDA summary tables (Task E)
+    write_eda_tables(tracks, merged, ROOT / "reports")
 
     # quality log, validation, before/after
     build_issue_log(raw).to_csv(ROOT / "reports" / "quality_issue_log.csv", index=False)
