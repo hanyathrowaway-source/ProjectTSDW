@@ -1,9 +1,7 @@
 # Proyek Akhir Data Wrangling: Spotify Songs
 
-Proyek akhir untuk mata kuliah **Teknik Sampling dan Data Wrangling**, S1 Sains Data, Institut Teknologi Sepuluh Nopember (ITS).
+Proyek akhir untuk mata kuliah **Teknik Sampling dan Data Wrangling**.
 Dataset: **Spotify Genre Data** (`spotify_songs.csv`).
-
-> **Status: versi final.** Seluruh tugas (A-F) telah selesai: pemahaman data, penilaian kualitas, pembersihan, transformasi, integrasi, validasi, analisis eksploratif, laporan akhir, dan notebook Kaggle. Bagian yang masih perlu diisi oleh kelompok ditandai *isi* (nama, kontribusi, serta tautan Kaggle).
 
 ## Tujuan
 
@@ -82,8 +80,8 @@ jupyter nbconvert --to notebook --execute --inplace notebooks/0[1-5]*.ipynb
 
 | Anggota | NRP | Kontribusi |
 |---|---|---|
-| George Eldzen Edison | 5052241024 | *isi* |
-| *Nama Anggota 2* | *NRP* | *isi* |
+| George Eldzen Edison | 5052241024 | Coding dan Repository |
+| Mochammad Haikal Syahridzo Prayogo | 5052251034 | PPT dan Laporan Akhir |
 
 Kontribusi masing-masing anggota juga terlihat pada riwayat *commit* GitHub.
 
