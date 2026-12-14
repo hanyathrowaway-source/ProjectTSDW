@@ -89,8 +89,6 @@ Kontribusi masing-masing anggota juga terlihat pada riwayat *commit* GitHub.
 
 ## Notebook Kaggle
 
-Tautan: *isi setelah publikasi* (notebook berada di `notebooks/05_kaggle_publication.ipynb`; tambahkan `spotify_songs.csv` sebagai input Kaggle).
-
 Repositori GitHub: https://github.com/hanyathrowaway-source/ProjectTSDW
 
 ## Penggunaan Alat AI
